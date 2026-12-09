@@ -2,21 +2,50 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ece9e2" />
-    <title>Paper Bloom</title>
-    <meta name="description" content="Click a continuous crumpled paper sculpture to unfold it." />
-    <link rel="stylesheet" href="./styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#e4e8ec" />
+    <title>飞盘社 · 入社邀请</title>
+    <meta name="description" content="你收到了一条消息" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&family=Nunito:wght@700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css?v=33" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three.module.min.js"
+        }
+      }
+    </script>
   </head>
   <body>
     <main class="stage">
-      <div class="ambient-glow" aria-hidden="true"></div>
-      <button class="paper-interaction" type="button" aria-label="展开纸团" aria-pressed="false">
-        <span class="ground-shadow" aria-hidden="true"></span>
-        <span class="canvas-wrap" aria-hidden="true"></span>
-        <span class="hint">CLICK TO UNFOLD</span>
-      </button>
+      <div class="ambient" aria-hidden="true"></div>
+      <div class="canvas-wrap" id="canvasWrap"></div>
+      <div class="name-layer" id="nameLayer" hidden>
+        <form id="nameForm">
+          <input id="nameInput" name="name" type="text" maxlength="20" autocomplete="name" enterkeyhint="done" placeholder="你的名字" aria-label="姓名" />
+          <button type="submit">领取登机牌</button>
+        </form>
+      </div>
+      <div class="hud">
+        <p class="status" id="status">正在加载手机模型…</p>
+        <button class="start" id="startBtn" type="button" hidden>Click anywhere to start</button>
+      </div>
     </main>
-    <script type="module" src="./script.js"></script>
+    <section class="scanner-page" id="scanPane" hidden>
+      <canvas id="scanCanvas"></canvas>
+      <p class="scan-caption" id="scanHint">Swipe <strong>boarding pass</strong> to enter</p>
+      <div class="scan-cursor" id="scanCursor" hidden></div>
+    </section>
+    <section class="letter-page" id="letterS" hidden>
+      <div class="letter-wrap" id="letter">
+        <div class="letter-cast" aria-hidden="true"></div>
+        <canvas id="letterCanvas"></canvas>
+        <div id="lName"></div>
+      </div>
+    </section>
+    <canvas id="fx"></canvas>
+    <script type="module" src="./script.js?v=254"></script>
   </body>
 </html>

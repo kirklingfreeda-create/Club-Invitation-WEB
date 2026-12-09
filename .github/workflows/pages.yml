@@ -1,4 +1,4 @@
-name: Deploy Paper Bloom to GitHub Pages
+name: Deploy Club Invitation to GitHub Pages
 
 on:
   push:
